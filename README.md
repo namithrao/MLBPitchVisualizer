@@ -15,6 +15,7 @@ An interactive 3D pitch visualization application similar to Baseball Savant, po
 ## Tech Stack
 
 ### Backend
+
 - Python 3.8+
 - Flask (REST API)
 - SQLAlchemy (ORM)
@@ -22,6 +23,7 @@ An interactive 3D pitch visualization application similar to Baseball Savant, po
 - MLB Stats API integration
 
 ### Frontend
+
 - React 18 with TypeScript
 - Vite (Build tool)
 - Three.js via @react-three/fiber (3D rendering)
@@ -72,11 +74,13 @@ MLBVisualizer/
 ### Database Setup
 
 1. Create a PostgreSQL database:
+
 ```bash
 createdb mlb_visualizer
 ```
 
 2. Set the database URL (optional, defaults to `postgresql://localhost/mlb_visualizer`):
+
 ```bash
 export DATABASE_URL="postgresql://username:password@localhost/mlb_visualizer"
 ```
@@ -84,22 +88,26 @@ export DATABASE_URL="postgresql://username:password@localhost/mlb_visualizer"
 ### Backend Setup
 
 1. Navigate to the backend directory:
+
 ```bash
 cd backend
 ```
 
 2. Create a virtual environment:
+
 ```bash
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
 3. Install dependencies:
+
 ```bash
 pip install -r requirements.txt
 ```
 
 4. Run the Flask server:
+
 ```bash
 python app.py
 ```
@@ -109,16 +117,19 @@ The backend will start on `http://localhost:5173`
 ### Frontend Setup
 
 1. Navigate to the frontend directory:
+
 ```bash
 cd frontend
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
 
 3. Start the development server:
+
 ```bash
 npm run dev
 ```
@@ -137,17 +148,20 @@ The frontend will start on `http://localhost:3000`
 ## API Endpoints
 
 ### Games
+
 - `GET /api/games/` - Get games from database
 - `GET /api/games/schedule?date=YYYY-MM-DD` - Fetch schedule from MLB API
 - `GET /api/games/<game_pk>` - Get specific game
 - `POST /api/games/<game_pk>/fetch` - Fetch and save game data
 
 ### Pitches
+
 - `GET /api/pitches/` - Get pitches with filters
 - `POST /api/pitches/game/<game_pk>/fetch` - Fetch pitches for a game
 - `GET /api/pitches/stats` - Get pitch statistics
 
 ### Players
+
 - `GET /api/players/` - Get players
 - `GET /api/players/<player_id>` - Get specific player
 - `GET /api/players/pitchers` - Get all pitchers
@@ -163,6 +177,7 @@ The frontend will start on `http://localhost:3000`
 ## Pitch Data Structure
 
 Each pitch includes:
+
 - **Coordinates**: pX, pZ (location), pfxX, pfxZ (movement)
 - **Velocity**: Start speed, end speed
 - **Spin**: Spin rate, spin direction
@@ -186,6 +201,7 @@ Each pitch includes:
 ### Building for Production
 
 Backend:
+
 ```bash
 # Set production environment variables
 export FLASK_ENV=production
@@ -194,6 +210,7 @@ python app.py
 ```
 
 Frontend:
+
 ```bash
 cd frontend
 npm run build
@@ -208,4 +225,16 @@ npm run build
 
 ## License
 
-MIT
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Acknowledgments
+
+- MLB Stats API for providing free access to Statcast data
+- Baseball Savant for inspiration
+- Three.js and D3.js communities for excellent visualization libraries
+
+## Contact
+
+Namith Rao - [@LinkedIn](https://www.linkedin.com/in/namith-rao/)
+
+Project Link: [https://github.com/namithrao/MLBVisualizer](https://github.com/namithrao/MLBVisualizer)
